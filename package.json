@@ -6,7 +6,8 @@
   "main": "src/action.mjs",
   "scripts": {
     "build": "ncc build src/action.mjs -o dist",
-    "test": "INPUT_FILENAME=.github/workflows/info.xml node src/action.mjs"
+    "test": "INPUT_FILENAME=.github/workflows/info.xml node src/action.mjs",
+    "test:unit": "node --test tests/*.test.mjs"
   },
   "keywords": [],
   "author": "",
