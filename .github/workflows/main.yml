@@ -19,6 +19,11 @@ jobs:
       with:
         persist-credentials: false
 
+    - name: Unit tests
+      run: |
+        npm ci --ignore-scripts
+        npm run test:unit
+
     - name: Execute action
       id: run
       uses: ./
