@@ -56,8 +56,10 @@ function range(from, to) {
 }
 
 async function getVersionCheckCode(branch) {
-    const url = `https://raw.githubusercontent.com/nextcloud/server/${branch}/lib/versioncheck.php`;
-    const res = await client.get(url);
+    const url = `https://api.github.com/repos/nextcloud/server/contents/lib/versioncheck.php?ref=${branch}`;
+    const res = await client.get(url, {
+        Accept: 'application/vnd.github.raw+json',
+    });
     const body = await res.readBody();
     if (res.message.statusCode !== 200) {
         throw new Error(`Could not fetch ${url}: HTTP ${res.message.statusCode} ${body}`);
