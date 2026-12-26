@@ -55,14 +55,23 @@ function range(from, to) {
     return [...Array(to - from + 1).keys()].map(i => i + from);
 }
 
+async function getVersionCheckCode(branch) {
+    const url = `https://raw.githubusercontent.com/nextcloud/server/${branch}/lib/versioncheck.php`;
+    const res = await client.get(url);
+    const body = await res.readBody();
+    if (res.message.statusCode !== 200) {
+        throw new Error(`Could not fetch ${url}: HTTP ${res.message.statusCode} ${body}`);
+    }
+    return body;
+}
+
 async function getSupportedVersions(branch) {
     if (KNOWN_PHP_VERSION_RANGES[branch]) {
         return {...KNOWN_PHP_VERSION_RANGES[branch]};
     }
 
     // yes, this is hacky, but it saves having to keep a list updated
-    let res = await client.get(`https://raw.githubusercontent.com/nextcloud/server/${branch}/lib/versioncheck.php`);
-    let versionCheckCode = await res.readBody();
+    const versionCheckCode = await getVersionCheckCode(branch);
     let min, max;
     if (versionCheckCode.match(/PHP_VERSION_ID < (\d+)/)) {
         min = parseVersionId(versionCheckCode.match(/PHP_VERSION_ID < (\d+)/)[1]);
