@@ -56,9 +56,11 @@ function range(from, to) {
 }
 
 async function getVersionCheckCode(branch) {
+    const token = core.getInput('token');
     const url = `https://api.github.com/repos/nextcloud/server/contents/lib/versioncheck.php?ref=${branch}`;
     const res = await client.get(url, {
         Accept: 'application/vnd.github.raw+json',
+        ...(token && {Authorization: `Bearer ${token}`}),
     });
     const body = await res.readBody();
     if (res.message.statusCode !== 200) {

@@ -13,6 +13,10 @@ inputs:
     description: 'Extra php versions to use, either a single string or json array. These will be included in the matrix with the "master" server branch'
     required: false
     default: '[]'
+  token:
+    description: 'Token used to read lib/versioncheck.php of nextcloud/server from the GitHub API. The default is enough on github.com'
+    required: false
+    default: ${{ github.server_url == 'https://github.com' && github.token || '' }}
 outputs:
   matrix:
     description: 'Test matrix covering all server versions'
