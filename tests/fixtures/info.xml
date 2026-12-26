@@ -1,0 +1,6 @@
+<?xml version="1.0"?>
+<info>
+  <dependencies>
+    <nextcloud min-version="99" max-version="99" />
+  </dependencies>
+</info>
